@@ -1,0 +1,28 @@
+ROUTE GROUPS  
+
+What are Route Groups?
+
+Route groups are folders wrapped in parentheses:
+
+(app)
+(dashboard)
+
+👉 They help you organize and apply layouts
+👉 They DO NOT affect the URL
+
+⚡ Key rule
+(dashboard)/dashboard/page.tsx → /dashboard
+
+✔ (dashboard) is ignored in URL
+✔ dashboard folder defines the route
+
+app/
+  (dashboard)/
+    dashboard/
+      page.tsx
+    layout.tsx - dashoard navbar
+
+  (root)/
+    about/
+      page.tsx
+    layout.tsx - navbar

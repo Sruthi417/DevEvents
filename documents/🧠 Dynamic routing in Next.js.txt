@@ -1,0 +1,220 @@
+🧠 Dynamic routing in Next.js
+
+When you have repeating data (like many users), you use a dynamic route:
+
+app/users/[id]/page.tsx
+[id] = dynamic segment
+Handles any user ID (1, 2, 101, etc.)
+⚡ How it works
+1. URL
+/users/101
+2. Next.js extracts it
+params = { id: "101" }
+3. You use it in your page
+export default async function Page({ params }) {
+  const { id } = params;
+
+  return <h1>User ID: {id}</h1>;
+}
+🔗 Real-world usage (important)
+
+Usually you fetch data using that ID:
+
+const user = await fetch(`https://api.com/users/${id}`);
+
+Then display:
+
+<h1>{user.name}</h1>
+🧠 Why this is needed
+
+Instead of creating separate files:
+
+users/1/page.tsx ❌
+users/2/page.tsx ❌
+users/3/page.tsx ❌
+
+👉 You use ONE dynamic file:
+
+users/[id]/page.tsx ✔
+✅ Final takeaway
+✔ [id] handles dynamic routes
+✔ params.id gives value from URL
+✔ Used to fetch/display specific data
+✔ Works for repeated/dynamic content like users, posts, products
+
+
+
+
+
+
+Folder structure
+
+app/
+  users/
+    page.tsx        → users list
+    [id]/
+      page.tsx      → user details
+
+
+
+1. Users List Page (app/users/page.tsx)
+
+import Link from "next/link";
+
+const users = [
+  { id: 1, name: "John" },
+  { id: 2, name: "Alice" },
+  { id: 3, name: "Bob" },
+];
+
+export default function UsersPage() {
+  return (
+    <div>
+      <h1>Users List</h1>
+
+      <ul>
+        {users.map((user) => (
+          <li key={user.id}>
+            <Link href={`/users/${user.id}`}>
+              {user.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+
+
+What’s happening here
+Displays list of users
+Each user has a link like:
+/users/1
+/users/2
+
+
+
+2. User Details Page (app/users/[id]/page.tsx)
+
+const users = [
+  { id: 1, name: "John", age: 25 },
+  { id: 2, name: "Alice", age: 28 },
+  { id: 3, name: "Bob", age: 30 },
+];
+
+export default function UserDetails({ params }) {
+  const { id } = params;
+
+  const user = users.find((u) => u.id === Number(id));
+
+  if (!user) {
+    return <h1>User not found</h1>;
+  }
+
+  return (
+    <div>
+      <h1>User Details</h1>
+      <p>ID: {user.id}</p>
+      <p>Name: {user.name}</p>
+      <p>Age: {user.age}</p>
+    </div>
+  );
+}
+
+
+What’s happening here
+Gets id from URL using params
+Finds matching user
+Displays details
+🔁 Real backend version (optional upgrade)
+
+Instead of static data:
+
+const user = await fetch(`https://api.com/users/${id}`);
+
+
+
+/app/api/users/[id]/route.ts → Get single user
+import { NextResponse } from "next/server";
+
+const users = [
+  { id: 1, name: "John", email: "john@mail.com", age: 25 },
+  { id: 2, name: "Alice", email: "alice@mail.com", age: 28 },
+  { id: 3, name: "Bob", email: "bob@mail.com", age: 30 },
+];
+
+export async function GET(
+  req: Request,
+  { params }: { params: { id: string } }
+) {
+  const user = users.find((u) => u.id === Number(params.id));
+
+  if (!user) {
+    return NextResponse.json({ message: "User not found" }, { status: 404 });
+  }
+
+  return NextResponse.json(user);
+}
+📄 2. Users List Page
+📁 /app/users/page.tsx
+import Link from "next/link";
+
+async function getUsers() {
+  const res = await fetch("http://localhost:3000/api/users");
+  return res.json();
+}
+
+export default async function UsersPage() {
+  const users = await getUsers();
+
+  return (
+    <div>
+      <h1>Users List</h1>
+
+      <ul>
+        {users.map((user: any) => (
+          <li key={user.id}>
+            <Link href={`/users/${user.id}`}>
+              {user.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+📄 3. User Details Page (Dynamic Route)
+📁 /app/users/[id]/page.tsx
+async function getUser(id: string) {
+  const res = await fetch(`http://localhost:3000/api/users/${id}`);
+
+  if (!res.ok) {
+    throw new Error("User not found");
+  }
+
+  return res.json();
+}
+
+export default async function UserDetails({ params }: any) {
+  const { id } = params;
+  const user = await getUser(id);
+
+  return (
+    <div>
+      <h1>User Details</h1>
+
+      <p>ID: {user.id}</p>
+      <p>Name: {user.name}</p>
+      <p>Email: {user.email}</p>
+      <p>Age: {user.age}</p>
+    </div>
+  );
+}
+
+
+
+so in dynamic routing..in users folder there will be page.tsx and [id]
+
+
+in users page.tsx we write the linke like dashboard/user/id this dynamic route so it move to that route natural moving to that id is hectic as in the 1st point.then in [id] the id from the url is passed as parameter for fetching data in that particular id.if need only title and name of the user(some data not all) we will specify that also in [id].

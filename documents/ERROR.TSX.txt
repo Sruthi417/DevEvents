@@ -1,0 +1,70 @@
+ERROR.TSX
+
+What is error.tsx in Next.js?
+It’s an error boundary UI
+Shows when something breaks (throws error) in that route
+⚡ Where you can place it
+🔹 1. Global error
+app/error.tsx
+
+👉 Handles errors for the whole app
+
+🔹 2. Route-specific error
+app/dashboard/error.tsx
+
+👉 Handles errors only for:
+
+/dashboard
+/dashboard/*
+🔍 Important difference from layout
+❌ Not like layout
+layout.tsx → always renders
+error.tsx → renders only when an error happens
+⚡ How it works
+
+If this throws an error:
+
+throw new Error("Something went wrong");
+
+👉 Then Next.js shows:
+
+error.tsx
+🧩 Example error.tsx
+"use client";
+
+export default function Error({ error, reset }) {
+  return (
+    <div>
+      <h2>Something went wrong!</h2>
+
+      <button onClick={() => reset()}>
+        Try again
+      </button>
+    </div>
+  );
+}
+🧠 Why "use client"?
+Error components must be Client Components
+Because they handle interaction (reset())
+🎯 Your statement corrected
+
+“i can add it like layout globally or specific”
+
+✔ Yes 👍
+
+“just in layout to throw error”
+
+❌ Not exactly
+
+👉 You don’t put it inside layout
+👉 You place it as a separate file
+
+🧠 When it triggers
+Data fetching fails
+Component throws error
+Rendering crashes
+✅ Final takeaway
+✔ error.tsx = error UI fallback
+✔ Can be global or route-specific
+✔ Only shows when error occurs
+✔ Must be "use client"

@@ -1,0 +1,63 @@
+LOADER.TSX
+
+What loading.tsx actually does
+Shows a loading UI while a route is being rendered
+Works with:
+data fetching (fetch)
+dynamic pages
+navigation between pages
+📂 Where to place it
+🔹 Global loading
+app/loading.tsx
+
+👉 Shows loading for entire app
+
+🔹 Route-specific loading
+app/dashboard/loading.tsx
+
+👉 Only for:
+
+/dashboard
+/dashboard/*
+🔄 How it works
+
+When you navigate to a page:
+
+Next.js starts loading data
+Shows loading.tsx
+When ready → replaces with actual page
+🧩 Example
+export default function Loading() {
+  return <p>Loading...</p>;
+}
+🔍 Important difference
+File	When it shows
+loading.tsx	While loading
+error.tsx	When error happens
+layout.tsx	Always
+⚠️ Key concept
+
+It works because of React Suspense
+
+👉 Next.js automatically wraps routes with loading boundaries
+
+🧠 Your idea (fixed)
+
+“used when internet is slow”
+
+✔ Indirectly yes
+👉 But more correctly:
+
+It shows whenever the page/data is not ready yet
+
+🎯 Example scenario
+You click /users/1
+Data fetch takes 2 seconds
+
+👉 loading.tsx shows during those 2 seconds
+
+✅ Final takeaway
+✔ loading.tsx = loading UI
+✔ Shows while page/data is being prepared
+✔ Can be global or per-route
+✔ Not specifically for errors

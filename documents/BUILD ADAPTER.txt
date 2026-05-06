@@ -1,0 +1,107 @@
+BUILD ADAPTER
+
+
+Build Adapter in Next.js
+📌 Simple Definition
+
+A build adapter is a layer that helps Next.js run correctly on different hosting platforms or server environments.
+
+It adapts:
+
+Next.js build → hosting/server platform
+🧠 Why build adapters are needed
+
+Different platforms work differently:
+
+Vercel
+Netlify
+Cloudflare
+Node.js server
+Docker
+AWS Lambda
+
+Each platform handles:
+
+routing
+server functions
+caching
+edge functions
+
+differently.
+
+So Next.js needs:
+✔ an adapter layer.
+
+🔥 Real-life analogy
+
+Think of:
+
+Phone charger adapter
+
+Different countries:
+
+different sockets
+
+Adapter helps:
+✔ same charger work everywhere.
+
+🧠 Same in Next.js
+
+Next.js produces:
+
+build output
+
+Adapter helps that build run properly on:
+
+Vercel
+Netlify
+Cloudflare
+etc.
+📌 Example
+Vercel
+
+Next.js works almost natively.
+
+Netlify
+
+Needs:
+
+Netlify adapter
+
+to convert:
+
+API routes
+SSR
+functions
+
+properly.
+
+📌 What adapters handle
+Server-side rendering (SSR)
+API routes
+Edge functions
+Middleware
+Static files
+Caching behavior
+🧠 Example scenarios
+Without adapter
+SSR/API routes may fail ❌
+With adapter
+Next.js features work correctly ✔
+📌 Common adapters/platform integrations
+Platform	Adapter/Support
+Vercel	Built-in
+Netlify	Netlify adapter
+Cloudflare	OpenNext/Cloudflare adapter
+Docker	Node server build
+AWS	Serverless adapters
+🎯 Purpose
+
+Adapters help:
+✔ deploy Next.js apps anywhere
+✔ support SSR/server features
+✔ optimize platform compatibility
+
+✅ Final takeaway
+
+A build adapter helps convert and run a Next.js build correctly on different hosting/server platforms by adapting features like SSR, routing, and API functions to that environment.

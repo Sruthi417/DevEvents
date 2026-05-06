@@ -1,0 +1,103 @@
+server side rendering and useclient
+
+
+🧠 Next.js Rendering & Components — Clean Notes
+📌 1. What is Server-Side Rendering (SSR)?
+
+In Next.js:
+
+SSR = Server generates HTML
+Happens before sending page to browser
+✔ Result:
+Browser gets ready-to-use HTML
+Better SEO (search engines see content immediately)
+Faster first load
+📌 2. Is Next.js always SSR?
+
+❌ No
+
+Next.js supports:
+
+SSR → HTML generated on each request
+SSG → HTML generated at build time
+CSR → content rendered in browser
+
+👉 So rendering depends on how the page is built
+
+📌 3. Server Components (Default)
+✅ Definition:
+Components that run only on server
+export default function Page() {
+  return <h1>Hello</h1>;
+}
+✔ Features:
+Run in server (Node.js)
+Can fetch data directly
+No JS sent to browser
+Better performance
+❌ Limitations:
+No useState, useEffect
+No browser APIs
+📌 4. Client Components ("use client")
+✅ Definition:
+Components that run in the browser
+"use client";
+import { useState } from "react";
+✔ Features:
+Supports:
+useState, useEffect
+event handlers
+Enables interactivity
+❌ Tradeoff:
+Adds JS to browser bundle
+📌 5. What "use client" does
+Converts that file into a Client Component
+Required for:
+hooks
+DOM interaction
+
+❗ Important:
+
+It does NOT switch back to server later
+It stays client-side
+📌 6. How JavaScript runs
+🔹 In Server Components:
+JS runs on server only
+Not sent to browser
+🔹 In Client Components:
+JS runs in browser
+Also pre-rendered on server (for HTML)
+📌 7. What happens when a page loads
+Step 1: Server
+Runs Server Components
+Builds HTML
+Prepares Client Components
+Step 2: Browser receives
+HTML (already built)
+JS (only for Client Components)
+Step 3: Hydration
+Browser runs JS
+Client components become interactive
+📌 8. Important Clarifications
+✔ JS does NOT always run in browser
+Runs in:
+Server (Node.js)
+Browser
+✔ Client Components still get server-rendered HTML
+Initial HTML comes from server
+Interactivity happens in browser
+✔ SSR is NOT the same as components
+SSR = when HTML is generated
+Components = where code runs
+📌 9. Mental Model
+Server = builds the page
+Browser = makes it interactive
+📌 10. Final Summary
+Next.js can render HTML on server (SSR/SSG)
+Server Components run only on server
+Client Components run in browser
+"use client" enables interactivity
+Initial HTML usually comes from server
+JS runs:
+Server (for server components)
+Browser (for client components)

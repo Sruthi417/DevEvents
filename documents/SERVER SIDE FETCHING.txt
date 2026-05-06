@@ -1,0 +1,120 @@
+SERVER SIDE FETCHING
+
+
+
+
+client side
+
+
+normally if we perform as we did in react using use client side the following
+
+"use client";
+
+import { useEffect, useState } from "react";
+
+export default function Users() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then(res => res.json())
+      .then(data => setUsers(data));
+  }, []);
+
+  return (
+    <div>
+      <h1>Users</h1>
+
+      {users.length === 0 ? (
+        <p>Loading...</p>
+      ) : (
+        users.map(user => (
+          <p key={user.id}>{user.name}</p>
+        ))
+      )}
+    </div>
+  );
+}
+several issues (this points are of server side rendering)":
+
+1. Faster initial load
+❌ Client-side (React)
+Page loads → empty UI
+JS runs → fetch data
+Then content appears
+
+👉 User sees delay
+
+✔ Server-side (Next.js)
+Server fetches data first
+Sends ready HTML
+
+👉 User sees content immediately
+
+🔍 2. Better SEO
+
+Search engines like Google:
+
+Prefer pre-rendered HTML
+Don’t rely on JS execution
+
+✔ Server-side = content visible instantly
+❌ Client-side = may appear empty initially
+
+⚡ 3. Better performance
+No extra round trip (browser → API)
+Less JavaScript sent to browser
+Faster rendering
+🔐 4. Security (very important)
+
+Server-side can:
+
+Access database directly
+Use secret keys
+process.env.SECRET_KEY
+
+❌ Client-side cannot (unsafe)
+
+⚡ 5. Simpler data flow
+
+Instead of:
+
+Component → useEffect → fetch → setState → render
+
+You just do:
+
+const data = await fetch(...)
+return <UI />
+
+👉 Cleaner and easier
+
+
+
+server side rendering
+
+
+
+. Server-Side Fetching (Next.js)
+
+Using Next.js:
+
+export default async function Users() {
+  const res = await fetch("https://jsonplaceholder.typicode.com/users");
+  const users = await res.json();
+
+  return (
+    <div>
+      <h1>Users</h1>
+
+      {users.map((user: any) => (
+        <p key={user.id}>{user.name}</p>
+      ))}
+    </div>
+  );
+}
+🔍 What happens here
+User visits page
+Server fetches data
+Server builds HTML
+Browser receives:
+

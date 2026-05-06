@@ -1,0 +1,175 @@
+LAYOUTS
+
+
+
+🧠 Layouts in Next.js
+📌 1. Root Layout (applies to entire app)
+app/layout.tsx
+✔ Purpose:
+Wraps all pages
+Used for:
+Navbar
+Footer
+Global styles
+export default function RootLayout({ children }) {
+  return (
+    <html>
+      <body>
+        <nav>Navbar</nav>
+
+        {children}
+
+        <footer>Footer</footer>
+      </body>
+    </html>
+  );
+}
+
+👉 Every page gets this automatically
+
+📌 2. Nested Layout (specific section)
+app/dashboard/layout.tsx
+✔ Purpose:
+Applies only to:
+/dashboard
+/dashboard/settings
+/dashboard/profile
+Example:
+export default function DashboardLayout({ children }) {
+  return (
+    <div>
+      <h2>Dashboard Sidebar</h2>
+
+      {children}
+    </div>
+  );
+}
+
+👉 All dashboard pages share this layout
+
+🧠 Your understanding (refined)
+
+You said:
+
+“write layout and render {children} so it appears in all pages”
+
+✔ Correct 👍
+
+You said:
+
+“add layout inside dashboard folder for specific pages”
+
+✔ Also correct 👍
+
+🔍 Small correction
+
+“if we want specific data…”
+
+👉 It’s not really “data”, it’s UI structure/layout
+
+Sidebar
+Header
+Common design
+
+👉 Data fetching can also happen, but main purpose = shared layout UI
+
+🧩 How layouts stack
+
+Example:
+
+app/layout.tsx            → global
+app/dashboard/layout.tsx  → dashboard only
+app/dashboard/page.tsx
+
+👉 Render order:
+
+RootLayout
+  └ DashboardLayout
+      └ Page
+🎯 Final mental model
+layout.tsx = wrapper
+{children} = page content
+Folder = scope of layout
+
+
+
+Do we write everything in layout/page?
+
+❌ Not recommended
+✔ You create reusable components and use them inside layouts/pages
+
+✅ Best practice
+
+Break UI into components like:
+
+components/
+  Navbar.tsx
+  Footer.tsx
+  Sidebar.tsx
+📄 Use them in layout
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+
+export default function RootLayout({ children }) {
+  return (
+    <html>
+      <body>
+        <Navbar />
+
+        {children}
+
+        <Footer />
+      </body>
+    </html>
+  );
+}
+
+👉 Clean, reusable, scalable
+
+📄 Page should focus on content
+export default function Page() {
+  return <h1>Home Page</h1>;
+}
+
+👉 Don’t dump everything in page/layout
+
+🎯 Rule of thumb
+Layout → structure (navbar, sidebar)
+Page → content
+Components → reusable UI pieces
+🎨 2. Styling (CSS)
+
+Yes—you can absolutely use CSS 👍
+
+In Next.js you can use:
+
+🔹 Option 1: CSS Modules (recommended)
+Navbar.module.css
+.nav {
+  background: black;
+  color: white;
+}
+import styles from "./Navbar.module.css";
+
+<div className={styles.nav}>Navbar</div>
+🔹 Option 2: Global CSS
+app/globals.css
+
+Used in layout.tsx
+
+🔹 Option 3: Tailwind CSS (popular)
+
+Utility classes:
+
+<div className="bg-black text-white p-4">Navbar</div>
+🧠 Clean structure example
+app/
+  layout.tsx
+  page.tsx
+
+components/
+  Navbar.tsx
+  Footer.tsx
+
+styles/
+  Navbar.module.css

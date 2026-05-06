@@ -1,0 +1,156 @@
+use cache, cacheLife, cacheTag in Next.js
+📌 1. "use cache"
+🔹 Purpose
+
+"use cache" tells Next.js to cache and reuse server-side generated results instead of refetching or rebuilding again.
+
+It is mainly used for:
+
+Data caching
+Server/page caching
+🔥 Example
+'use cache'
+
+export async function getData() {
+  const data = await fetch('/api/data')
+  return data
+}
+⚡ What happens?
+First request
+Fetches data from API/server
+Next requests
+Uses cached result
+
+👉 Avoids repeated fetching.
+
+🧠 Purpose
+Faster performance ⚡
+Less DB/API calls 🚀
+Reduced server load 🔄
+📌 2. cacheLife
+🔹 Purpose
+
+cacheLife() determines how long cached data/page should stay cached before fetching fresh data again.
+
+🔥 Example from your code
+'use cache';
+
+import { unstable_cacheLife as cacheLife } from "next/cache";
+
+export default async function CachedProductCard({
+  productId,
+}: {
+  productId: string;
+}) {
+
+  cacheLife("hours");
+
+  const product = await fetch(
+    `https://api.example.com/products/${productId}`
+  ).then(res => res.json());
+
+  return (
+    <div>
+      <h2>{product.name}</h2>
+      <p>${product.price}</p>
+    </div>
+  );
+}
+⚡ What this code does
+First request
+Fetch product data from API
+
+Then:
+
+Store cached result
+Next requests within 1 hour
+Reuse cached product data/page
+
+👉 No repeated API call.
+
+After 1 hour
+Fetch fresh product data again
+🧠 Purpose of cacheLife
+
+Controls:
+✔ how long cache stays valid
+
+📌 Cache timing example
+cacheLife({
+  stale: 60 * 5,
+  revalidate: 60 * 60 * 24 * 14,
+  expire: 60 * 60 * 24 * 365
+})
+🔍 Meaning
+Property	Purpose
+stale	When cache becomes old
+revalidate	When to refresh cache
+expire	When cache fully expires
+📌 3. cacheTag
+🔹 Purpose
+
+cacheTag() labels cached data so specific cached data can later be cleared or revalidated.
+
+🔥 Example from your code
+import { cacheTag } from 'next/cache'
+
+export async function getData() {
+
+  'use cache'
+
+  cacheTag('my-data')
+
+  const data = await fetch('/api/data')
+
+  return data
+}
+⚡ What happens?
+
+This cache gets tagged as:
+
+my-data
+
+Later you can:
+✔ clear only this cached data
+✔ refresh only this specific cache
+
+🧠 Purpose of cacheTag
+
+Helps identify:
+✔ what cache to clear/update
+
+🎯 Simple understanding
+Feature	Meaning
+"use cache"	Enable caching
+cacheLife()	How long to cache
+cacheTag()	Which cache to clear
+🧠 Final relationship
+"use cache"
+
+Starts caching.
+
+cacheLife()
+
+Controls:
+
+WHEN cache refreshes
+cacheTag()
+
+Controls:
+
+WHAT cache can be cleared
+📌 Browser Cache Reminder
+
+⚠️ Browser caching is different.
+
+Browser cache:
+✔ automatic
+✔ stores CSS/JS/images
+✔ handled by browser itself
+
+NOT mainly controlled by:
+
+"use cache"
+✅ Final One-line Summary
+
+"use cache" enables server/data caching, cacheLife() controls how long the cache lasts, and cacheTag() helps identify and clear specific cached data later.

@@ -1,0 +1,204 @@
+Types of Metadata in Next.js
+
+
+Config-based metadata
+Dynamic metadata
+File-based metadata
+
+
+🧠 1. Config-Based Metadata
+📌 Definition
+
+Static metadata written as a JavaScript object inside page.tsx or layout.tsx.
+
+Used when:
+✔ metadata is fixed/static.
+
+🔥 Example
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Page",
+  description: "This is our company website",
+};
+
+export default function AboutPage() {
+  return <h1>About</h1>;
+}
+🧠 What Next.js does
+
+Converts metadata into HTML:
+
+<title>About Page</title>
+
+<meta
+  name="description"
+  content="This is our company website"
+/>
+
+Search engines read this easily.
+
+🎯 Why used?
+
+Helps search engines know:
+✔ page title
+✔ page summary
+✔ page topic
+
+🔥 Real-life scenario
+
+Pages like:
+
+/about
+/contact
+/privacy-policy
+
+usually have fixed metadata.
+
+✅ Use when
+
+✔ page content rarely changes.
+
+🧠 2. Dynamic Metadata
+📌 Definition
+
+Metadata generated dynamically using route params, API data, or database data.
+
+Used when:
+✔ every page has different content.
+
+🔥 Example
+export async function generateMetadata({ params }) {
+
+  const { id } = params;
+
+  const movie = await getMovieById(id);
+
+  return {
+    title: movie.title,
+    description: movie.description,
+  };
+}
+🧠 Suppose URL is
+/movies/interstellar
+
+Generated metadata becomes:
+
+<title>Interstellar</title>
+🎯 Why used?
+
+Different pages need:
+✔ different SEO information.
+
+🔥 Real-life scenarios
+Product pages
+Blog pages
+Movie pages
+Course pages
+
+Example:
+
+/product/iphone
+/product/samsung
+
+Each needs different title/description.
+
+✅ Use when
+
+✔ metadata depends on:
+
+database
+API
+route params
+backend data
+🧠 3. File-Based Metadata
+📌 Definition
+
+Special SEO/helper files used by browsers and search engines to manage the website.
+
+Unlike config metadata:
+❌ not mainly about single page description.
+
+Instead:
+✔ helps manage the entire website.
+
+🔥 Main File-based Metadata Files
+File	Purpose
+favicon.ico	Browser tab icon
+robots.txt	Crawling rules
+sitemap.xml	Website page map
+📌 favicon.ico
+Example
+app/favicon.ico
+
+Shows:
+✔ browser tab icon.
+
+📌 robots.txt
+Purpose
+
+Tells search engines:
+✔ what can/cannot be crawled.
+
+🔥 Example
+User-agent: *
+Disallow: /admin
+
+Meaning:
+❌ don’t crawl admin pages.
+
+📌 sitemap.xml
+Purpose
+
+Provides:
+✔ list/map of website pages.
+
+🔥 Example
+<url>
+  <loc>https://mysite.com/about</loc>
+</url>
+
+Helps Google:
+✔ discover pages faster.
+
+🎯 Why file-based metadata is needed
+
+Helps search engines:
+✔ crawl website properly
+✔ discover pages
+✔ manage indexing
+
+🔥 Real-life scenario
+
+Large websites:
+
+ecommerce sites
+blogs
+documentation platforms
+
+use sitemap.xml heavily.
+
+🧠 Simple Difference Between All Three
+Type	Main Purpose
+Config metadata	Describe static page
+Dynamic metadata	Describe dynamic page
+File metadata	Help manage/crawl website
+🧠 Easy Mental Model
+Config metadata
+"This page is about React"
+Dynamic metadata
+"This product page is about iPhone"
+File metadata
+"These are the pages on my website"
+"Don't crawl admin page"
+🧠 Relationship with SEO
+
+All metadata types help SEO because search engines can:
+✔ understand pages
+✔ crawl properly
+✔ index correctly
+✔ rank pages better
+
+✅ Final One-line Summary
+
+Config metadata describes fixed pages, dynamic metadata creates SEO data based on dynamic content/routes, and file-based metadata uses special files like robots.txt and sitemap.xml to help search engines crawl and manage the entire website.

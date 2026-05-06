@@ -1,0 +1,208 @@
+What is Caching?
+
+Caching means storing already-used/generated data or pages so they can be reused quickly instead of fetching or rebuilding again.
+
+Purpose:
+
+
+Faster performance ⚡
+
+
+Less server load 🚀
+
+
+Less repeated database/API calls 🔄
+
+
+
+🧠 Types of Caching in Next.js
+
+
+Browser Cache
+
+
+Data Cache
+
+
+Server/Page Cache
+
+
+
+🧠 1. Browser Cache
+📌 Definition
+
+Browser cache means the browser automatically stores static frontend files locally so they don’t need to be downloaded again.
+
+
+📦 What gets cached?
+
+
+images
+
+
+CSS
+
+
+JS files
+
+
+fonts
+
+
+icons
+
+
+Example:
+logo.pngstyles.cssapp.js
+
+🔍 How it works
+First visit
+Browser → downloads files → stores locally
+Next visit
+Browser → reuses stored files
+
+⚡ In Next.js
+Using:
+public/logo.png
+Browser automatically caches it.
+
+⚠️ Important
+❌ Browser cache is NOT done using "use cache".
+✔ It is automatic through:
+
+
+browser behavior
+
+
+HTTP cache headers
+
+
+static assets
+
+
+
+🧠 2. Data Cache
+📌 Definition
+
+Data cache means storing fetched data/API results so the server does not repeatedly fetch the same data again.
+
+
+⚡ Achieved using "use cache" mainly in functions
+
+🔥 Example
+async function getProducts() {  "use cache";  const res = await fetch("https://api.com/products");  return res.json();}
+
+🔍 How it works
+First request
+fetch data from API/database
+Next requests
+reuse cached fetched data
+
+🎯 Real-life example
+Search:
+"Malayalam movies"
+First user:
+✔ fetches DB results
+Next users:
+✔ reuse cached search results
+
+✅ Summary
+
+"use cache" inside data-fetching functions mainly helps achieve data caching.
+
+
+🧠 3. Server/Page Cache
+📌 Definition
+
+Server/page cache means storing already-generated HTML/page output on the server so it does not need to rebuild the page again.
+
+
+⚡ Achieved using "use cache" in pages/components/files
+
+🔥 Example
+export default async function HomePage() {  "use cache";  return (    <div>      <h1>Welcome</h1>    </div>  );}
+
+🔍 How it works
+First request
+Server → generates HTML page → stores cached result
+Next requests
+Server → sends cached page output
+
+🎯 Real-life example
+
+
+blogs
+
+
+documentation pages
+
+
+landing pages
+
+
+All users mostly see same page.
+
+⚠️ Important
+What gets cached is usually:
+✔ generated HTML/output
+NOT:
+❌ React component source code itself
+
+🧠 Relationship Between "use cache" and Cache Types
+UsageCache Type"use cache" in data-fetching functionData cache"use cache" in page/component/fileServer/page cacheStatic assetsBrowser cache (automatic)
+
+🧠 Important Clarification
+❌ "use cache" does NOT create browser cache.
+Browser cache is:
+✔ automatic
+✔ handled by browser
+
+🎯 Final Understanding
+Browser Cache
+Stores:
+
+
+CSS
+
+
+JS
+
+
+images
+
+
+Handled automatically by browser.
+
+Data Cache
+Stores:
+
+
+API/data results
+
+
+Usually achieved using:
+"use cache"
+inside functions.
+
+Server/Page Cache
+Stores:
+
+
+generated HTML/page output
+
+
+Usually achieved using:
+"use cache"
+inside pages/components/files.
+
+✅ Final One-line Summary
+
+In Next.js, "use cache" helps cache server-side generated pages and fetched data, while browser caching of static assets happens automatically through the browser.
+
+
+
+
+cachelife
+
+
+Cache life determines how long cached data/page can be reused before fetching fresh data again from the server or database.
