@@ -51,24 +51,35 @@ const EventDetailspage = async ({
   params: Promise<{ slug: string }>;
 }) => {
   const { slug } = await params;
-  const request = await fetch(`${BASE_URL}/api/events/${slug}`);
-  const {
-    event: {
-      description,
-      image,
-      overview,
-      date,
-      time,
-      location,
-      mode,
-      agenda,
-      audience,
-      tags,
-      organizer,
-    },
-  } = await request.json();
+  const request = await fetch(`${BASE_URL}/api/events/${slug}`, {
+    next: { revalidate: 3600 }
+  });
 
-  if (!description) return notFound();
+  if (!request.ok) {
+    return notFound();
+  }
+
+  const data = await request.json();
+  const event = data?.event;
+
+  if (!event || !event.description) {
+    return notFound();
+  }
+
+  const {
+    _id,
+    description,
+    image,
+    overview,
+    date,
+    time,
+    location,
+    mode,
+    agenda,
+    audience,
+    tags,
+    organizer,
+  } = event;
 
   const bookings = 10;
 
@@ -135,7 +146,7 @@ const EventDetailspage = async ({
             ) : (
               <p className="text-sm">Be the first to book your spot!</p>
             )}
-            <BookEvent />
+            <BookEvent eventId={_id} slug={slug} />
           </div>
         </aside>
       </div>
