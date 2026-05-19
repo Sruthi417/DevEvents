@@ -8,10 +8,10 @@ export const createBooking = async({eventId,slug,email}:{eventId:string,slug:str
     try{
         await connectDB();
         const booking = await Booking.create({eventId,slug,email});
-        return { success: true, booking };
+        return { success: true, booking: JSON.parse(JSON.stringify(booking)) };
     }
     catch(e){
         console.error('create booking failed',e);
-        return {success:false,error:e};
+        return { success: false, error: e instanceof Error ? e.message : 'Unknown error' };
     }
 }
