@@ -1,22 +1,23 @@
 
 import ExploreBtn from "./components/ExploreBtn";
 import EventCard from "./components/EventCard";
-import { IEvent } from "@/database/event.model";
-import { cacheLife } from "next/cache";
+import Event, { IEvent } from "@/database/event.model";
+import connectDB from "@/lib/mongodb";
 
-
-const BASE_URL=process.env.NEXT_PUBLIC_BASE_URL;
+async function getEvents() {
+  "use cache";
+  try {
+    await connectDB();
+    const rawEvents = await Event.find().sort({ createdAt: -1 }).lean();
+    return JSON.parse(JSON.stringify(rawEvents)) as unknown as IEvent[];
+  } catch (error) {
+    console.error("Failed to load events from database:", error);
+    return [];
+  }
+}
 
 const Page = async() => {
-
-// 'use cache';
-  //cacheLife('hours');
-
-
-const response = await fetch(`${BASE_URL}/api/events`, {
-  next: { revalidate: 60 }
-});
-const {events} = await response.json();
+  const events = await getEvents();
 
   return (
     <section>

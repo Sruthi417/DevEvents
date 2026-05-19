@@ -2,13 +2,9 @@ import { notFound } from "next/navigation";
 import BookEvent from "@/app/components/BookEvent";
 import { getSimilarEventBySlug } from "@/lib/actions/event.actions";
 import EventCard from "@/app/components/EventCard";
-import { IEvent } from "@/database/event.model";
+import Event, { IEvent } from "@/database/event.model";
+import connectDB from "@/lib/mongodb";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
-
-if (!BASE_URL) {
-  throw new Error("NEXT_PUBLIC_BASE_URL environment variable is not defined");
-}
 const EventDetailItem = ({
   icon,
   alt,
@@ -45,22 +41,26 @@ const EventTags = ({ tags }: { tags: string[] }) => (
     ))}
   </div>
 );
+async function getEventBySlug(slug: string) {
+  "use cache";
+  try {
+    await connectDB();
+    const rawEvent = await Event.findOne({ slug }).lean();
+    return rawEvent ? JSON.parse(JSON.stringify(rawEvent)) : null;
+  } catch (error) {
+    console.error("Failed to load event by slug:", error);
+    return null;
+  }
+}
+
 const EventDetailspage = async ({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) => {
   const { slug } = await params;
-  const request = await fetch(`${BASE_URL}/api/events/${slug}`, {
-    next: { revalidate: 3600 }
-  });
-
-  if (!request.ok) {
-    return notFound();
-  }
-
-  const data = await request.json();
-  const event = data?.event;
+  
+  const event = await getEventBySlug(slug);
 
   if (!event || !event.description) {
     return notFound();
